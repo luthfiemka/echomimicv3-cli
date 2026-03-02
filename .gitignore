@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.env
+output/*
+!output/.gitkeep
+cache/
+GEMINI.md
+PLAN.md
+CODEX.md
+
+# User configurations
+.vscode/
+
+# Local data (large or private)
+input/
+models/
+
+# System files
+.DS_Store

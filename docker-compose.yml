@@ -1,0 +1,23 @@
+services:
+  echomimicv3:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: echomimicv3:latest
+    env_file:
+      - .env
+    environment:
+      - HF_TOKEN=${HF_TOKEN}
+      - HUGGINGFACE_HUB_TOKEN=${HUGGINGFACE_HUB_TOKEN}
+      - MODELSCOPE_API_TOKEN=${MODELSCOPE_API_TOKEN}
+      - ECHOMIMIC_MODELS_DIR=${ECHOMIMIC_MODELS_DIR:-/workspace/models}
+      - ECHOMIMIC_OUTPUT_DIR=${ECHOMIMIC_OUTPUT_DIR:-/workspace/output}
+      - ECHOMIMIC_AUTO_DOWNLOAD_MODELS=${ECHOMIMIC_AUTO_DOWNLOAD_MODELS:-1}
+    volumes:
+      - ${INPUT_DIR:-./input}:/workspace/input
+      - ${OUTPUT_DIR:-./output}:/workspace/output
+      - ${MODELS_DIR:-./models}:/workspace/models
+      - ${HF_CACHE_DIR:-./cache/huggingface}:/root/.cache/huggingface
+    gpus: all
+    working_dir: /workspace
+    command: ["--help"]
