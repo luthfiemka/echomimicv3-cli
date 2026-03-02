@@ -1,5 +1,9 @@
 # EchoMimicV3 Docker CLI
 
+<p align="center">
+  <img src="echomimicv3-cli-wrapper.png" alt="EchoMimicV3 CLI Wrapper Logo" width="600">
+</p>
+
 Dockerized CLI wrapper for EchoMimic-V3 on NVIDIA GPU servers. This wrapper simplifies running `infer_flash.py` from the upstream repository in a containerized environment.
 
 ## Project Structure
@@ -116,8 +120,86 @@ The script expects the necessary model files to be in the `MODELS_DIR`. If `ECHO
 
 (Or within a `flash` subdirectory inside `MODELS_DIR`).
 
+## Citation
+
+If you use this tool in your research or projects, please cite the original EchoMimicV3 paper:
+
+```bibtex
+@article{meng2025echomimicv3,
+  title={EchoMimicV3: 1.3B Parameters are All You Need for Unified Multi-Modal and Multi-Task Human Animation},
+  author={Meng, Rang and Wang, Yan and Wu, Weipeng and Zheng, Ruobing and Li, Yuming and Ma, Chenguang},
+  journal={arXiv preprint arXiv:2507.03905},
+  year={2025}
+}
+@article{meng2024echomimicv2,
+  title={EchoMimicV2: Towards Striking, Simplified, and Semi-Body Human Animation},
+  author={Meng, Rang and Zhang, Xingyu and Li, Yuming and Ma, Chenguang},
+  journal={arXiv preprint arXiv:2411.10061},
+  year={2024}
+}
+```
+If you specifically use this CLI wrapper, please also cite:
+
+```bibtex
+@misc{luthfiemka2025echomimicv3cli,
+  title={{EchoMimicV3-CLI}: A Dockerized Command-Line Interface for {EchoMimic-V3}},
+  author={Kurniawan, Luthfi Maslichul},
+  howpublished={\url{https://github.com/luthfiemka/echomimicv3-cli}},
+  year={2025},
+  note={CLI wrapper for EchoMimic-V3}
+}
+```
+
 ## Credits
 
-- **AI Models**: For providing the foundational models used in this project.
-- **EchoMimic**: For the original EchoMimic-V3 research and implementation.
-- **ICT Center Universitas Negeri Semarang**: Supported by the [ICT Center UNNES](https://unnes.ac.id/ictcenter) for development and infrastructure.
+This project is built upon the work of many researchers and open-source contributors. We thank them for their invaluable contributions to the field.
+
+### Core Research & Models
+
+- **EchoMimicV3** by Ant Group - The original human animation model that powers this CLI tool
+  - Paper: [EchoMimicV3: 1.3B Parameters are All You Need for Unified Multi-Modal and Multi-Task Human Animation](https://arxiv.org/abs/2507.03905)
+  - Repository: [antgroup/echomimic_v3](https://github.com/antgroup/echomimic_v3)
+  - Authors: Rang Meng, Yan Wang, Weipeng Wu, Ruobing Zheng, Yuming Li, Chenguang Ma
+
+- **EchoMimicV2** - Previous generation of the EchoMimic series
+  - Paper: [EchoMimicV2: Towards Striking, Simplified, and Semi-Body Human Animation](https://arxiv.org/abs/2411.10061)
+  - Authors: Rang Meng, Xingyu Zhang, Yuming Li, Chenguang Ma
+
+- **Wan2.1-Fun** by Alibaba PAI - Base video generation model
+  - Repository: [alibaba-pai/Wan2.1-Fun-V1.1-1.3B-InP](https://huggingface.co/alibaba-pai/Wan2.1-Fun-V1.1-1.3B-InP)
+
+- **Chinese Wav2Vec 2.0** by Tencent GameMate - Audio feature extraction
+  - Repository: [TencentGameMate/chinese-wav2vec2-base](https://huggingface.co/TencentGameMate/chinese-wav2vec2-base)
+
+### Key Dependencies & Frameworks
+
+- **[PyTorch](https://pytorch.org/)** - Deep learning framework
+- **[Diffusers](https://huggingface.co/docs/diffusers)** by Hugging Face - Diffusion models library
+- **[Transformers](https://huggingface.co/docs/transformers)** by Hugging Face - State-of-the-art NLP and vision models
+- **[MoviePy](https://zulko.github.io/moviepy/)** - Video editing and processing
+- **[Librosa](https://librosa.org/)** - Audio and music processing
+- **[NumPy](https://numpy.org/)** - Numerical computing
+- **[PIL/Pillow](https://pillow.readthedocs.io/)** - Image processing
+
+### Infrastructure & Tools
+
+- **[Docker](https://www.docker.com/)** - Containerization platform
+- **[NVIDIA CUDA](https://developer.nvidia.com/cuda-zone)** - GPU computing platform
+- **[Hugging Face Hub](https://huggingface.co/docs/huggingface_hub)** - Model sharing and downloading
+- **[Git](https://git-scm.com/)** - Version control
+- **[ICT Center Universitas Negeri Semarang](https://unnes.ac.id/ictcenter)** for development and infrastructure.
+
+### Acknowledgments
+
+- The original EchoMimicV3 research team at Ant Group for open-sourcing their excellent work
+- The Hugging Face community for model hosting and the `diffusers` library
+- NVIDIA for CUDA and GPU computing resources
+- The open-source community for the countless tools and libraries that make this project possible
+
+### License
+
+This project is licensed under the Apache License 2.0, following the original EchoMimicV3 license. See [LICENSE](LICENSE) for details.
+
+### Disclaimer
+
+This is an unofficial CLI wrapper and is not affiliated with or endorsed by Ant Group. It is provided as-is for research and educational purposes.
